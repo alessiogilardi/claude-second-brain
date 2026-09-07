@@ -9,9 +9,9 @@ projects consume. There is no runtime service here; distribution is
 
 1. a native **Claude Code plugin** (marketplace-distributed, cached
    read-only in `~/.claude/plugins/`, external to the consuming repo) that
-   carries the runtime: the three skills (with their `references/`), the
-   reader agent, the end-of-session Stop hook, and a session-start
-   bootstrap nudge;
+   carries the runtime: the four skills (with their `references/` where
+   they have one), the reader agent, the end-of-session Stop hook, and a
+   session-start bootstrap nudge;
 2. a deterministic **git-bash bootstrap** (`bootstrap/bootstrap.sh`,
    shipped inside the plugin) that scaffolds the files which *must* be
    committed into the consuming repo's working tree — the `docs/second-brain/` set, the
@@ -102,26 +102,37 @@ committed is bootstrapped.
   `bootstrap.sh` (the second with `--refresh-system`). The command
   executes the script deterministically; the model only reports its
   output.
-- **`skills/{update,adr,onboard}/SKILL.md`** — the three skills that
-  read/write `docs/second-brain/`, split by lifecycle phase rather than by
+- **`skills/{update,adr,onboard,read}/SKILL.md`** — the four skills that
+  front `docs/second-brain/`, split by lifecycle phase rather than by
   target file (ADR 0010): `second-brain:onboard` bootstraps a fresh
-  destination's placeholders once; `second-brain:update` keeps the status
-  documents in sync afterward and is the entry point the hooks name;
-  `second-brain:adr` owns `docs/second-brain/adr/` (numbering, proposal
-  mode, superseding). `update` and `adr` point at each other, so a change
-  that is both a state change and a decision is recovered from either
-  entry point. `skills/update/references/` holds the depth loaded on
-  demand — `writing-guides.md` (per-file guidance, editorial rules,
+  destination's placeholders once; `second-brain:read` queries the status
+  documents before non-trivial work by dispatching the read-only
+  `second-brain-reader` subagent (ADR 0011); `second-brain:update` keeps
+  the status documents in sync afterward and is the entry point the hooks
+  name; `second-brain:adr` owns `docs/second-brain/adr/` (numbering,
+  proposal mode, superseding). `update` and `adr` point at each other, so a
+  change that is both a state change and a decision is recovered from
+  either entry point. `skills/update/references/` holds the depth loaded
+  on demand — `writing-guides.md` (per-file guidance, editorial rules,
   freshness-footer edge cases) and `gate-config.md` (exclusions, `SB_GATE`
   timing, legitimate bypasses) — so a routine run never pays for material
-  it doesn't need.
+  it doesn't need; `skills/read/` carries no `references/` at all, since
+  its whole procedure (the delegation instruction, the dispatch protocol,
+  how to read the reply) is needed on every run.
 - **`agents/second-brain-reader.md`** — a read-only subagent that answers
-  questions from `docs/second-brain/` with verbatim quotes, to save the caller's
-  context. Its use is mandatory, not optional: the injected `CLAUDE.md`
-  block (`bootstrap/payload/claude-md-block.md`) carries a "Before
-  Non-Trivial Work" instruction directing the model to delegate to it
-  before analysis, review, or planning, instead of reading `docs/second-brain/*.md`
-  directly.
+  questions from `docs/second-brain/` with verbatim quotes, to save the
+  caller's context, and is the engine behind `second-brain:read`. Its use
+  is mandatory, not optional: the `Triggers` section of the injected
+  `CLAUDE.md` block (`bootstrap/payload/claude-md-block.md`) names
+  `second-brain:read` as the way to consult `docs/second-brain/` before
+  analysis, review, planning or implementation, and the agent's own
+  `description` frontmatter now states the same obligation directly, so
+  dispatching it without going through the skill is also correct — the two
+  are one engine with two entry points. Why reading is delegated to a
+  context-isolated subagent in the first place — instead of the calling
+  model reading `docs/second-brain/*.md` directly — is recorded in ADR
+  0011, the first ADR to state that rationale (previously only noted in
+  passing inside ADR 0003).
 - **`.github/workflows/plugin-version.yml`** — this repo's own release
   hygiene, unrelated to the Second Brain system it distributes (a
   destination project never sees it, and it's not part of
@@ -176,6 +187,11 @@ default / `push`), read by both git hooks (ADR 0009).
 
 ## Relevant architectural decisions
 
+- [ADR 0011](./adr/0011-context-isolated-read-skill-and-agent.md) — fronts
+  the read phase with a `second-brain:read` skill dispatching the reader
+  agent, and states for the first time why reading is delegated to a
+  context-isolated subagent at all; reduces the injected `CLAUDE.md`
+  mandate to one guard sentence.
 - [ADR 0009](./adr/0009-configurable-gate-timing.md) — `SB_GATE`
   (`commit`/`push`) lets the blocking check run per-commit (default) or
   branch-wide at push time; amends ADR 0002 (mirror count three -> four).
@@ -204,4 +220,4 @@ default / `push`), read by both git hooks (ADR 0009).
 - [ADR 0001](./adr/0001-manifest-gated-sync-for-system-owned-files.md) —
   the previous SHA-256-manifest install strategy, **superseded by 0003**.
 
-*Last updated: 2026-09-04 — verified against commit `f33f197`.*
+*Last updated: 2026-09-07 — verified against commit `a58ef17`.*

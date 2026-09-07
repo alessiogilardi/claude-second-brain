@@ -29,7 +29,8 @@ repo/
 │   │       ├── writing-guides.md           # per-file guidance, editorial rules, footer edge cases
 │   │       └── gate-config.md              # exclusions, SB_GATE timing, bypasses
 │   ├── adr/SKILL.md                    # second-brain:adr — owns docs/second-brain/adr/
-│   └── onboard/SKILL.md                # second-brain:onboard
+│   ├── onboard/SKILL.md                # second-brain:onboard
+│   └── read/SKILL.md                   # second-brain:read — dispatches the reader agent; no references/, the whole procedure is needed every run
 ├── agents/
 │   └── second-brain-reader.md          # read-only docs/second-brain/ retrieval subagent
 ├── docs/second-brain/              # this repo's own Second Brain (dogfood)
@@ -90,4 +91,4 @@ repo/
   repo's own `plugin.json` version-bump discipline and is never
   distributed to a destination project (see ADR 0005).
 
-*Last updated: 2026-09-04 — verified against commit `f33f197`.*
+*Last updated: 2026-09-07 — verified against commit `a58ef17`.*
