@@ -2,7 +2,7 @@
 
 A Claude Code **plugin** that exports the **"Second Brain"** documentation
 system to other projects: a `docs/second-brain/` structure kept in sync with the code
-via three skills, a git `pre-commit` hook, and a CI backstop. The plugin
+via four skills, a git `pre-commit` hook, and a CI backstop. The plugin
 carries the runtime; a deterministic git-bash **bootstrap** scaffolds the
 files that must be committed into the consuming repo.
 
@@ -36,7 +36,8 @@ claude-second-brain-skill/
 │   │       ├── writing-guides.md        # per-file guidance + editorial rules + footer edge cases
 │   │       └── gate-config.md           # exclusions, SB_GATE timing, legitimate bypasses
 │   ├── adr/SKILL.md                 # second-brain:adr     -- owns docs/second-brain/adr/ (numbering, proposal mode)
-│   └── onboard/SKILL.md             # second-brain:onboard -- bootstraps docs/second-brain/ from placeholders (once)
+│   ├── onboard/SKILL.md             # second-brain:onboard -- bootstraps docs/second-brain/ from placeholders (once)
+│   └── read/SKILL.md                # second-brain:read    -- fronts the reader subagent; never reads the docs itself
 ├── agents/
 │   └── second-brain-reader.md      # read-only docs/second-brain/ retrieval subagent
 └── README.md
