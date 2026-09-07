@@ -75,8 +75,11 @@ There is no build step, package manager, or automated test suite (see
 - Requires git bash (Git for Windows / MSYS or any POSIX bash) — the
   bootstrap, the Stop hook, and the pre-commit are bash + git only, no
   `uv`/Python/PowerShell.
-- Read `docs/second-brain/architecture.md`, `docs/second-brain/layout.md`, and `docs/second-brain/patterns.md`
-  before changing `bootstrap/` or anything under `hooks/`/`skills/`: the
+- Before changing `bootstrap/` or anything under `hooks/`/`skills/`, consult
+  `docs/second-brain/architecture.md`, `docs/second-brain/layout.md`, and
+  `docs/second-brain/patterns.md` via `skill: "second-brain:read"` (or the
+  underlying `second-brain:second-brain-reader` subagent) rather than reading
+  them directly: the
   split between plugin-carried runtime (`skills/`, `agents/`, `hooks/`,
   served read-only from the cache) and the bootstrapped
   `bootstrap/payload/` content committed into a destination (`docs/second-brain/`,
