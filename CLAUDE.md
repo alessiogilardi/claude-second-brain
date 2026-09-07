@@ -9,21 +9,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @docs/second-brain/README.md
 
-### Before Non-Trivial Work (MANDATORY)
-Before any analysis, code review, planning, or implementation, delegate to
-the `second-brain:second-brain-reader` subagent to check `docs/second-brain/`
-for existing patterns, prior decisions, domain terms, and testing
-conventions. Do not read the `docs/second-brain/*.md` files yourself to
-answer these questions — that defeats the subagent's purpose. Skipping this
-step means acting on stale assumptions about architecture that's already
-been decided.
-
 ### Triggers (IMMEDIATE ACTION REQUIRED)
-Run `skill: "second-brain:update"` after:
-* Schema changes or structural refactors.
-* New recurring patterns or conventions in the code.
-* Testing-strategy changes.
-* `[SECOND BRAIN SYSTEM] COMMIT REJECTED` pre-commit error.
+**Before** any analysis, code review, planning or implementation, run
+`skill: "second-brain:read"` — it queries `docs/second-brain/` through the
+read-only reader subagent. Never read `docs/second-brain/*.md` yourself.
+
+**After** schema changes, structural refactors, new recurring patterns or
+conventions, testing-strategy changes — or a
+`[SECOND BRAIN SYSTEM] COMMIT REJECTED` error — run
+`skill: "second-brain:update"`.
 
 Run `skill: "second-brain:adr"` when the fact is a **decision** with real
 alternatives and trade-offs — it owns `docs/second-brain/adr/` (numbering,
