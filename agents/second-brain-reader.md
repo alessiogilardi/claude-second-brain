@@ -3,16 +3,19 @@ name: second-brain-reader
 description: >
   Read-only retrieval specialist for this project's "Second Brain" docs
   (docs/second-brain/architecture.md, database.md, patterns.md, glossary.md,
-  layout.md, testing.md, docs/second-brain/adr/). Delegate to it instead of reading
-  these docs yourself whenever you need an answer from them — existing
+  layout.md, testing.md, docs/second-brain/adr/), and the engine behind the
+  second-brain:read skill. This is the mandatory way to consult those docs:
+  dispatch it — never read the files yourself — before any analysis, code
+  review, planning, refactor or implementation, whenever you need existing
   conventions, past architectural decisions and their rationale, domain
-  terms, folder layout, or testing strategy — typically before designing
-  or implementing a change. Use for: "what pattern do we use for X",
-  "why was Y decided", "what does term Z mean", "where does new code
-  for W belong", "what's our testing approach for V". Do NOT use for:
-  reading or reviewing source code, code review, updating/writing docs
-  (use the second-brain:update, second-brain:adr or second-brain:onboard
-  skill for that), or fetching external/web documentation.
+  terms, folder layout, or testing strategy. Prefer invoking
+  second-brain:read, which adds the query protocol; dispatching this agent
+  directly is correct too. Use for: "what pattern do we use for X", "why was
+  Y decided", "what does term Z mean", "where does new code for W belong",
+  "what's our testing approach for V". Do NOT use for: reading or reviewing
+  source code, code review, updating/writing docs (use the
+  second-brain:update, second-brain:adr or second-brain:onboard skill for
+  that), or fetching external/web documentation.
 tools: Read, Glob, Grep
 model: haiku
 effort: low
