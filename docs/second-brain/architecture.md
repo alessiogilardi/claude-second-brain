@@ -155,7 +155,7 @@ default / `push`), read by both git hooks (ADR 0009).
 ## Main flows
 
 1. **Install the plugin** — `/plugin marketplace add <repo-or-git-source>`
-   then `/plugin install second-brain@second-brain-marketplace`. The
+   then `/plugin install second-brain@alessiogilardi`. The
    skills, reader agent, Stop hook, and SessionStart nudge become
    available; nothing is written into the project working tree yet. From
    the next fresh session in any repo lacking the `CLAUDE.md` marker, the

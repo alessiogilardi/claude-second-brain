@@ -49,7 +49,7 @@ claude-second-brain-skill/
 
 ```
 /plugin marketplace add <path-or-git-url-of-this-repo>
-/plugin install second-brain@second-brain-marketplace
+/plugin install second-brain@alessiogilardi
 ```
 
 This makes the skills, the `second-brain-reader` agent, the

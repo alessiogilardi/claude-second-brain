@@ -1,5 +1,5 @@
 {
-  "name": "second-brain-marketplace",
+  "name": "alessiogilardi",
   "owner": { "name": "Alessio Gilardi" },
   "plugins": [
     { "name": "second-brain", "source": "." }

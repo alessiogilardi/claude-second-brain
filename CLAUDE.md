@@ -56,7 +56,7 @@ There is no build step, package manager, or automated test suite (see
 `docs/second-brain/testing.md`) — verification is manual.
 
 - Install the plugin: `/plugin marketplace add .` then
-  `/plugin install second-brain@second-brain-marketplace`.
+  `/plugin install second-brain@alessiogilardi`.
 - Scaffold the repo-side files: `/second-brain:bootstrap` (runs
   `bootstrap/bootstrap.sh`, create-only). Or directly:
   `bash bootstrap/bootstrap.sh [TargetPath]`.
