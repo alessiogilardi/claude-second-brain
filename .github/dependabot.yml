@@ -1,0 +1,10 @@
+# Keeps the GitHub Actions up to date: they are pinned to a commit SHA, with the version in a
+# comment, so a moved tag can never change the code a workflow runs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "🔧" # CI only: no release
